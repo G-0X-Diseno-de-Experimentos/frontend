@@ -3,7 +3,7 @@ export const environment = {
   huggingFaceApiKey: 'PLACEHOLDER_HUGGINGFACE_API_KEY', // ← Será reemplazado por GitHub Actions
 
   // Production URL
-  serverBaseUrl: 'https://analyses-engagement-berkeley-orange.trycloudflare.com/api/v1',
+  serverBaseUrl: 'https://textilflow-backend.onrender.com/api/v1',
 
   authEndpointPath: '/authentication',
   userEndpointPath: '/users',
