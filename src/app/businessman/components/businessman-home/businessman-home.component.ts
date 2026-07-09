@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { BatchService } from '../../../batch/services/batch.service.service';
 import { AuthService } from '../../../auth/services/auth.service';
 import { Batch, STATUS } from '../../../batch/models/batch.entity';
+import { ExperimentTrackingService } from '../../../core/services/experiment-tracking.service';
 
 interface LotSummary {
   receivedToday: number;
@@ -29,6 +30,7 @@ export class BusinessmanHomeComponent implements OnInit {
   private batchService = inject(BatchService);
   private authService = inject(AuthService);
   private router = inject(Router);
+  private experimentTrackingService = inject(ExperimentTrackingService);
 
   businessmanName = 'Empresario';
   lotSummary: LotSummary = { receivedToday: 0, pending: 0, approved: 0, rejected: 0 };
@@ -123,5 +125,11 @@ export class BusinessmanHomeComponent implements OnInit {
 
   openNotifications(): void {
     this.showNotifications = true;
+  }
+
+  // ✅ NUEVO MÉTODO PARA EXPERIMENTO US06
+  viewQualityAudit(): void {
+    this.experimentTrackingService.track('US06', 'Ver Auditoría de Calidad', 'Businessman');
+    alert('[Experimento US06] Dashboard Gerencial de Auditoría de Lotes activado\n(Esta acción ha sido registrada en el sistema)');
   }
 }

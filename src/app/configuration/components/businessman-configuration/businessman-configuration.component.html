@@ -49,6 +49,20 @@
       </div>
     </div>
 
+    <!-- EXPERIMENTO US05: Consumo de Datos -->
+    <div class="form-group" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+      <label>
+        <i class="material-icons" style="vertical-align: middle; margin-right: 8px;">wifi</i>
+        Sincronizar reportes pesados solo por WiFi (US05)
+      </label>
+      <div style="margin-top: 10px;">
+        <label class="switch" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+          <input type="checkbox" (change)="toggleWiFiSync($event)" style="width: 20px; height: 20px; cursor: pointer;">
+          <span style="font-size: 14px; color: #666;">Evita consumir plan de datos (Activar para validar experimento)</span>
+        </label>
+      </div>
+    </div>
+
     <!-- Botones de acción -->
     <div class="button-container">
       <app-button

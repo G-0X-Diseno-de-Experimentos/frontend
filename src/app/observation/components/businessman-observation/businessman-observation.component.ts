@@ -10,6 +10,7 @@ import { AppButtonComponent } from '../../../core/components/app-button/app-butt
 import { AppNotificationComponent } from '../../../core/components/app-notification/app-notification.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { SupplierService } from '../../../supplier/services/supplier.service';
+import { ExperimentTrackingService } from '../../../core/services/experiment-tracking.service';
 
 @Component({
   selector: 'app-businessman-observation',
@@ -62,7 +63,8 @@ export class BusinessmanObservationComponent implements OnInit {
     private observationService: ObservationService,
     private authService: AuthService,
     private translateService: TranslateService,
-    private supplierService: SupplierService
+    private supplierService: SupplierService,
+    private experimentTrackingService: ExperimentTrackingService
   ) {}
 
   ngOnInit(): void {
@@ -465,6 +467,10 @@ export class BusinessmanObservationComponent implements OnInit {
   isObservationViewed(observation: Observation): boolean {
     return observation.status?.toUpperCase() === 'EN_REVISION';
   }
+
+  // ✅ NUEVO MÉTODO PARA EXPERIMENTOS
+  trackExperiment(experimentId: string, action: string): void {
+    this.experimentTrackingService.track(experimentId, action, 'Businessman');
+    alert(`[Experimento ${experimentId}] Funcionalidad activada: ${action}\n(Esta acción ha sido registrada en el sistema)`);
+  }
 }
-
-

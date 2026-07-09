@@ -337,6 +337,31 @@
 
       <!-- Botones de acción -->
       <div class="detail-actions">
+        <!-- EXPERIMENTOS -->
+        <app-button
+          label="Categorizar Falla (US02)"
+          variant="secondary"
+          icon="category"
+          (click)="trackExperiment('US02', 'Categorizar falla')"
+          type="button">
+        </app-button>
+
+        <app-button
+          label="Modo Offline (US03)"
+          variant="secondary"
+          icon="wifi_off"
+          (click)="trackExperiment('US03', 'Activar Modo Offline')"
+          type="button">
+        </app-button>
+
+        <app-button
+          label="Mapeo Visual Guantes (US08)"
+          variant="secondary"
+          icon="touch_app"
+          (click)="trackExperiment('US08', 'Mapeo Visual Zonas Amplias')"
+          type="button">
+        </app-button>
+
         <app-button
           label="{{ 'OBSERVATION.DELETE' | translate }}"
           variant="primary"

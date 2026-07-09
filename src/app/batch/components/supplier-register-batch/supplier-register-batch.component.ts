@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 import { BatchService } from '../../services/batch.service.service';
 import { AuthService } from '../../../auth/services/auth.service';
 import { Batch, STATUS, BatchStatus } from '../../models/batch.entity';
+import { ExperimentTrackingService } from '../../../core/services/experiment-tracking.service';
 
 import { AppInputComponent } from '../../../core/components/app-input/app-input.component';
 import { AppButtonComponent } from '../../../core/components/app-button/app-button.component';
@@ -67,7 +68,8 @@ export class SupplierRegisterBatchComponent implements OnInit {
     private fb: FormBuilder,
     private batchService: BatchService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private experimentTrackingService: ExperimentTrackingService
   ) {
     const user = this.authService.getCurrentUser();
     if (user && user.id) {
@@ -407,5 +409,11 @@ export class SupplierRegisterBatchComponent implements OnInit {
       message,
       type
     };
+  }
+
+  // ✅ NUEVO MÉTODO PARA EXPERIMENTOS
+  trackExperiment(experimentId: string, action: string): void {
+    this.experimentTrackingService.track(experimentId, action, 'Supplier');
+    alert(`[Experimento ${experimentId}] Funcionalidad activada: ${action}\n(Esta acción ha sido registrada en el sistema)`);
   }
 }

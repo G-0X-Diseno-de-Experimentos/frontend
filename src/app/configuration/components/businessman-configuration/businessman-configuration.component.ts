@@ -14,6 +14,7 @@ import { ThemeSwitcherComponent } from '../../../core/components/theme-switcher/
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { RouterModule } from '@angular/router';
+import { ExperimentTrackingService } from '../../../core/services/experiment-tracking.service';
 
 @Component({
   selector: 'app-businessman-configuration',
@@ -65,7 +66,8 @@ export class BusinessmanConfigurationComponent implements OnInit, OnDestroy {
     private configurationService: ConfigurationService,
     private authService: AuthService,
     private themeService: ThemeService,
-    private translateService: TranslateService
+    private translateService: TranslateService,
+    private experimentTrackingService: ExperimentTrackingService
   ) {
     // Configurar idiomas
     this.translateService.addLangs(['es', 'en']);
@@ -306,5 +308,12 @@ export class BusinessmanConfigurationComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       this.notification.show = false;
     }, 3000);
+  }
+
+  // ✅ NUEVO MÉTODO PARA EXPERIMENTO US05
+  toggleWiFiSync(event: any): void {
+    const isEnabled = event.target.checked;
+    this.experimentTrackingService.track('US05', `Toggle WiFi Sync: ${isEnabled}`, 'Businessman');
+    alert(`[Experimento US05] Sincronización WiFi: ${isEnabled ? 'Activada' : 'Desactivada'}\n(Esta acción ha sido registrada en el sistema)`);
   }
 }

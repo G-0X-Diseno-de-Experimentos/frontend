@@ -2,6 +2,12 @@
   <div class="welcome-section">
     <h1>{{ 'BUSINESSMANDASHBOARD.WELCOME' | translate }}, {{ businessmanName }}</h1>
     <p>{{ 'BUSINESSMANDASHBOARD.DASHBOARD_DESCRIPTION' | translate }}</p>
+    <!-- EXPERIMENTO US06: Dashboard Gerencial -->
+    <div style="margin-top: 15px;">
+      <button class="btn-details" style="background-color: #2b3a4a; color: white; padding: 10px 20px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold;" (click)="viewQualityAudit()">
+        Ver Dashboard de Auditoría de Calidad (US06)
+      </button>
+    </div>
   </div>
 
   <div class="stats-container">

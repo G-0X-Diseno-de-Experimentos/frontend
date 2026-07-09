@@ -300,6 +300,15 @@
           icon="cancel"
           (click)="showRejectForm()">
         </app-button>
+
+        <!-- EXPERIMENTO US07 -->
+        <app-button
+          label="Marcar Recibido (US07)"
+          variant="secondary"
+          icon="inventory"
+          (click)="trackExperiment('US07', 'Marcar Lote como Recibido')"
+          type="button">
+        </app-button>
       </div>
     </div>
   </div>

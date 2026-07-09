@@ -13,6 +13,7 @@ import { ObservationService} from '../../../observation/services/observation.ser
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {SupplierService} from '../../../supplier/services/supplier.service';
 import {Supplier} from '../../../supplier/models/supplier.entity';
+import { ExperimentTrackingService } from '../../../core/services/experiment-tracking.service';
 
 @Component({
   selector: 'app-businessman-batch',
@@ -67,7 +68,8 @@ export class BusinessmanBatchComponent implements OnInit {
     private batchService: BatchService,
     private authService: AuthService,
     private observationService: ObservationService,
-    private supplierService: SupplierService
+    private supplierService: SupplierService,
+    private experimentTrackingService: ExperimentTrackingService
   ) {}
 
   createBatchObservation(batch: Batch): void {
@@ -509,5 +511,11 @@ export class BusinessmanBatchComponent implements OnInit {
 
   triggerFileInput(): void {
     document.getElementById('rejectImage')?.click();
+  }
+
+  // ✅ NUEVO MÉTODO PARA EXPERIMENTO US07
+  trackExperiment(experimentId: string, action: string): void {
+    this.experimentTrackingService.track(experimentId, action, 'Businessman');
+    alert(`[Experimento ${experimentId}] Funcionalidad activada: ${action}\n(Esta acción ha sido registrada en el sistema)`);
   }
 }

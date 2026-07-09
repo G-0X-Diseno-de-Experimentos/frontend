@@ -129,6 +129,22 @@
         variant="primary"
         (click)="setActiveTab('pending')">
       </app-button>
+      
+      <!-- EXPERIMENTOS VISIBLES SIN DATOS PARA PRUEBAS -->
+      <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+        <app-button
+          label="Pre-Despacho Digital (US01)"
+          icon="fact_check"
+          variant="secondary"
+          (click)="trackExperiment('US01', 'Generar Pre-Despacho')">
+        </app-button>
+        <app-button
+          label="Escanear Código (US04)"
+          icon="qr_code_scanner"
+          variant="secondary"
+          (click)="trackExperiment('US04', 'Escanear Código de Barras')">
+        </app-button>
+      </div>
     </div>
 
     <div *ngIf="selectedBatch" class="form-wrapper">
@@ -145,14 +161,23 @@
           </h3>
 
           <div class="form-row">
-            <div class="form-group">
+            <div class="form-group" style="display: flex; gap: 10px; align-items: flex-end;">
               <app-input
                 label="{{ 'BATCH.BATCH_CODE' | translate }}"
                 type="text"
                 [disabled]="true"
                 [fullWidth]="true"
-                formControlName="code">
+                formControlName="code"
+                style="flex: 1;">
               </app-input>
+              <!-- EXPERIMENTO US04 -->
+              <app-button
+                label="Escanear Código (US04)"
+                icon="qr_code_scanner"
+                variant="secondary"
+                (click)="trackExperiment('US04', 'Escanear Código de Barras')"
+                type="button">
+              </app-button>
             </div>
 
             <div class="form-group">
@@ -320,6 +345,16 @@
             variant="secondary"
             size="normal"
             (click)="onCancel()">
+          </app-button>
+
+          <!-- EXPERIMENTO US01 -->
+          <app-button
+            label="Pre-Despacho Digital (US01)"
+            icon="fact_check"
+            variant="secondary"
+            size="normal"
+            (click)="trackExperiment('US01', 'Generar Pre-Despacho')"
+            type="button">
           </app-button>
 
           <app-button
